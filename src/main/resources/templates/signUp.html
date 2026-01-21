@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeLeaf.org" th:replace="base::Layout(~{::section})">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title th:text="${title}" >This is about page </title>
+</head>
+<body>
+
+    <section>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 offset-md-2">
+                    <div class="my-card">
+
+<!--                        th:classappend : use for append type so, we can show alert message -->
+
+                        <div th:if="${session.message}" th:classappend="${session.message.type}" class="alert" role="alert">
+
+                            <span th:text="${session.message.content}" ></span>
+
+                        </div>
+
+                        <h1 class="text-center"> Register Here !! </h1>
+
+                        <form th:action="@{/do-register}" th:object="${user}" method="post" >
+
+     <!--                            name field-->
+
+                            <div class="form-group">
+                                <label for="name_field">Your Name</label>
+                                <input type="text" class="form-control" id="name_field" aria-describedby="nameHelp" name="name" placeholder="Enter Name here " th:value="${user.name}"  required>
+
+                            </div>
+                            <!--                            email field-->
+
+                            <div class="form-group">
+                                <label for="email_field">Your Email ID</label>
+                                <input type="email" class="form-control" id="email_field"  name="emailId" aria-describedby="emailHelp" placeholder="Enter Email here " th:value="${user.emailId}" required>
+
+                            </div>
+                            <!--                            Password field-->
+
+                            <div class="form-group">
+                                <label for="password_field">Password * </label>
+                                <input type="email" name="password" class="form-control" id="password_field" aria-describedby="emailHelp" placeholder="Enter Password here " required>
+
+                            </div >
+
+<!--                            about field-->
+
+                            <div class="form-group">
+                                <label for="about_field">About Yourself</label>
+                                <textarea class="form-control" name="about" placeholder="Enter something about yourself " id="about_field" th:value="${user.about}" rows="5" wrap="soft"></textarea>
+                            </div>
+
+                            <div class="form-group form-check text-center">
+                                <input type="checkbox"
+                                name="agreement"
+                                       class="form-check-inbox"
+                                       id="agreement"
+
+                                />
+                                <label for="agreement">Accept Terms and Condition </label>
+
+
+                            </div>
+
+                            <div class="container text-center" >
+                            <button type="submit" class="btn bg-primary text-white">
+                                Submit
+                            </button>
+                            <button type="reset" class="btn bg-warning text-white " >
+                                Reset
+                            </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+
+</body>
+</html>
